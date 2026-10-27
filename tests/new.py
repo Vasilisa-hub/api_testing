@@ -10,7 +10,7 @@ def test_get(api_session, base_url, user_id):
     body = response.json()
     assert_that(body["id"]).is_equal_to(user_id)
 
-@pytest.mark.parametrize("status_code", [400, 403, 404, 500])
+@pytest.mark.parametrize("status_code", [300, 400, 403, 404, 500])
 def test_status_code_get(api_session, status_code):
     response = api_session.get(f"https://httpbin.org/status/{status_code}")
     assert_that(response.status_code).is_equal_to(status_code)
